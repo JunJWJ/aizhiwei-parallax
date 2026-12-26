@@ -31,7 +31,6 @@
     s1Mid: document.getElementById('s1-mid'),
     s1Near: document.getElementById('s1-near'),
     s2Scene: document.getElementById('s2-scene'),
-    s2Mid: document.getElementById('s2-mid'),
     s2Near: document.getElementById('s2-near'),
     s3Scene: document.getElementById('s3-scene'),
     s3Mid: document.getElementById('s3-mid'),
@@ -211,17 +210,10 @@
       const ty2 = rm ? 0 : lerp(0.8, -0.8, u2) + py * -0.6;
       setLayerTransform(layers.s2Scene, tx2, ty2, sc2, 1, 0);
 
-      // Grounded foreground real wood table + round slotted stainless downdraft smokeless grill
       if (mob) {
-        const mid2Ty = rm ? 2 : lerp(5.5, 0.5, u2);
-        setLayerTransform(layers.s2Mid, 0, Math.max(0, mid2Ty), rm ? 1.02 : lerp(1.06, 1.02, u2), 1, 0);
         layers.s2Near.style.visibility = 'hidden';
       } else {
         layers.s2Near.style.visibility = 'visible';
-        const mid2Tx = rm ? 0 : lerp(1.5, -1.0, u2) + px * 1.0;
-        const mid2Ty = rm ? 18 : lerp(23.0, 13.5, u2) + py * 0.9;
-        setLayerTransform(layers.s2Mid, mid2Tx, Math.max(10, mid2Ty), rm ? 1.03 : lerp(1.06, 1.03, u2), 1, 0);
-
         const near2Tx = rm ? -1.5 : lerp(0, -4.5, u2) + px * 1.9;
         setLayerTransform(layers.s2Near, Math.min(0, near2Tx), 0, 1.02, 1, 0);
       }
