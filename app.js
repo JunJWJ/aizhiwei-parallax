@@ -6,9 +6,11 @@
   const forceReducedMotion = params.get('reducedMotion') === '1';
   const queryP = params.has('p') ? parseFloat(params.get('p')) : null;
   const mediaReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const portraitMedia = window.matchMedia('(max-aspect-ratio: 4/5)');
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   const isReducedMotion = () => forceReducedMotion || mediaReduced.matches;
+  const isPortraitMobile = () => portraitMedia.matches;
 
   // DOM References
   const loader = document.getElementById('stage-loader');
@@ -121,6 +123,7 @@
 
   function render(p) {
     const rm = isReducedMotion();
+    const mob = isPortraitMobile();
     const px = rm || isCoarsePointer ? 0 : smoothPX;
     const py = rm || isCoarsePointer ? 0 : smoothPY;
 
@@ -180,7 +183,9 @@
 
       // Near-lens sunlit Yilan rice stalks (tucked low at outer corners so tour bus & storefront read wide open)
       const nearScale = rm ? 1.0 : lerp(1.0, 1.24, u1) + lerp(0, 0.72, t12E);
-      const nearTy = rm ? 12 : lerp(12.5, 18.5, u1) + lerp(0, 26, t12E) + py * 1.5;
+      const nearBaseStart = mob ? 3.5 : 12.5;
+      const nearBaseEnd = mob ? 9.5 : 18.5;
+      const nearTy = rm ? nearBaseStart : lerp(nearBaseStart, nearBaseEnd, u1) + lerp(0, 24, t12E) + py * 1.5;
       const nearBlur = rm ? 0 : lerp(0, 5.5, t12E);
       setLayerTransform(layers.s1Near, px * 1.9, nearTy, nearScale, 1 - t12E * 0.4, nearBlur);
 
@@ -206,14 +211,20 @@
       const ty2 = rm ? 0 : lerp(0.8, -0.8, u2) + py * -0.6;
       setLayerTransform(layers.s2Scene, tx2, ty2, sc2, 1, 0);
 
-      // Grounded foreground real C4 wood table + round slotted stainless downdraft smokeless grill & hot pot ring
-      const mid2Tx = rm ? 0 : lerp(1.5, -1.0, u2) + px * 1.0;
-      const mid2Ty = rm ? 18 : lerp(23.0, 13.5, u2) + py * 0.9;
-      setLayerTransform(layers.s2Mid, mid2Tx, Math.max(10, mid2Ty), rm ? 1.03 : lerp(1.06, 1.03, u2), 1, 0);
+      // Grounded foreground real wood table + round slotted stainless downdraft smokeless grill
+      if (mob) {
+        const mid2Ty = rm ? 2 : lerp(5.5, 0.5, u2);
+        setLayerTransform(layers.s2Mid, 0, Math.max(0, mid2Ty), rm ? 1.02 : lerp(1.06, 1.02, u2), 1, 0);
+        layers.s2Near.style.visibility = 'hidden';
+      } else {
+        layers.s2Near.style.visibility = 'visible';
+        const mid2Tx = rm ? 0 : lerp(1.5, -1.0, u2) + px * 1.0;
+        const mid2Ty = rm ? 18 : lerp(23.0, 13.5, u2) + py * 0.9;
+        setLayerTransform(layers.s2Mid, mid2Tx, Math.max(10, mid2Ty), rm ? 1.03 : lerp(1.06, 1.03, u2), 1, 0);
 
-      // Near-lens far-left dark walnut pier (2.5x opposing parallax, clamped inward <= 0)
-      const near2Tx = rm ? -1.5 : lerp(0, -4.5, u2) + px * 1.9;
-      setLayerTransform(layers.s2Near, Math.min(0, near2Tx), 0, 1.02, 1, 0);
+        const near2Tx = rm ? -1.5 : lerp(0, -4.5, u2) + px * 1.9;
+        setLayerTransform(layers.s2Near, Math.min(0, near2Tx), 0, 1.02, 1, 0);
+      }
     }
 
     const b2In = smoothstep(norm(p, 0.198, 0.218));
@@ -249,15 +260,24 @@
       const ty3 = rm ? 0 : lerp(0.5, -1.0, u3) + py * -0.6;
       setLayerTransform(layers.s3Scene, tx3, ty3, sc3, 1, 0);
 
-      // Grounded bottom-left oyster & Angus beef platter (tucked outward so background oyster ice bar stays wide open)
-      const mid3Tx = rm ? -10 : lerp(-13.5, -5.5, u3) + px * 1.1;
-      const mid3Ty = rm ? 11 : lerp(14.5, 8.0, u3) + py * 0.9;
-      setLayerTransform(layers.s3Mid, Math.min(-3, mid3Tx), Math.max(5, mid3Ty), rm ? 0.98 : lerp(0.96, 1.01, u3), 1, 0);
+      if (mob) {
+        const mid3Tx = rm ? -2 : lerp(-5, -1, u3);
+        const mid3Ty = rm ? 2 : lerp(5, 1, u3);
+        setLayerTransform(layers.s3Mid, Math.min(0, mid3Tx), Math.max(0, mid3Ty), 1.02, 1, 0);
+        const near3Tx = rm ? 2 : lerp(6, 1, u3);
+        const near3Ty = rm ? 3 : lerp(6, 1, u3);
+        setLayerTransform(layers.s3Near, Math.max(0, near3Tx), Math.max(0, near3Ty), 1.02, 1, 0);
+      } else {
+        // Grounded bottom-left oyster & Angus beef platter (tucked outward so background oyster ice bar stays wide open)
+        const mid3Tx = rm ? -10 : lerp(-13.5, -5.5, u3) + px * 1.1;
+        const mid3Ty = rm ? 11 : lerp(14.5, 8.0, u3) + py * 0.9;
+        setLayerTransform(layers.s3Mid, Math.min(-3, mid3Tx), Math.max(5, mid3Ty), rm ? 0.98 : lerp(0.96, 1.01, u3), 1, 0);
 
-      // Near-lens bottom-right wrapping lettuce & tongs (tucked outward well below copy pocket)
-      const near3Tx = rm ? 12 : lerp(16, 7, u3) + px * 2.1;
-      const near3Ty = rm ? 14 : lerp(18, 9, u3) + py * 1.6;
-      setLayerTransform(layers.s3Near, Math.max(4, near3Tx), Math.max(6, near3Ty), 1.0, 1, 0);
+        // Near-lens bottom-right wrapping lettuce & tongs (tucked outward well below copy pocket)
+        const near3Tx = rm ? 12 : lerp(16, 7, u3) + px * 2.1;
+        const near3Ty = rm ? 14 : lerp(18, 9, u3) + py * 1.6;
+        setLayerTransform(layers.s3Near, Math.max(4, near3Tx), Math.max(6, near3Ty), 1.0, 1, 0);
+      }
     }
 
     const b3In = smoothstep(norm(p, 0.420, 0.438));
@@ -334,19 +354,27 @@
       const ty5 = rm ? 0 : lerp(-0.8, 0.4, u5) + py * -0.4;
       setLayerTransform(layers.s5Scene, tx5, ty5, sc5, 1, 0);
 
-      // Midground left white SCANIA tour bus (strict superset envelope over base plate, zero ghosting)
-      const deltaS = rm ? 0.038 : lerp(0.085, 0.038, u5);
-      const mid5Scale = sc5 + deltaS;
-      const mid5Tx = tx5 + deltaS * 46 + px * 0.35;
-      const mid5Ty = ty5 - deltaS * 30 + py * -0.2;
-      setLayerTransform(layers.s5Mid, mid5Tx, mid5Ty, mid5Scale, 1, 0);
+      if (mob) {
+        // Native portrait IMG_6443.JPG already frames both tour buses & storefront cohesively;
+        // s5Mid & s5Near act as outer doorway side reveals parting gently off outer edges
+        const revealOut = rm ? 1.5 : lerp(0, 3.2, u5);
+        setLayerTransform(layers.s5Mid, -revealOut, 0, 1.02, 1, 0);
+        setLayerTransform(layers.s5Near, revealOut, 0, 1.02, 1, 0);
+      } else {
+        // Midground left white SCANIA tour bus (strict superset envelope over base plate, zero ghosting)
+        const deltaS = rm ? 0.038 : lerp(0.085, 0.038, u5);
+        const mid5Scale = sc5 + deltaS;
+        const mid5Tx = tx5 + deltaS * 46 + px * 0.35;
+        const mid5Ty = ty5 - deltaS * 30 + py * -0.2;
+        setLayerTransform(layers.s5Mid, mid5Tx, mid5Ty, mid5Scale, 1, 0);
 
-      // Near-lens right blue AMG tour bus (separated over pure Yilan blue sky, asymmetric edge-clamped)
-      const near5Scale = rm ? 1.03 : lerp(1.12, 1.035, u5);
-      const minInward = -(near5Scale - 1) * 48;
-      const near5Tx = Math.max(minInward, (rm ? 0 : lerp(-2.2, 0, u5) + px * 1.35));
-      const near5Ty = Math.max(minInward, (rm ? 0 : lerp(-1.6, 0.4, u5) + py * 0.85));
-      setLayerTransform(layers.s5Near, near5Tx, near5Ty, near5Scale, 1, 0);
+        // Near-lens right blue AMG tour bus (separated over pure Yilan blue sky, asymmetric edge-clamped)
+        const near5Scale = rm ? 1.03 : lerp(1.12, 1.035, u5);
+        const minInward = -(near5Scale - 1) * 48;
+        const near5Tx = Math.max(minInward, (rm ? 0 : lerp(-2.2, 0, u5) + px * 1.35));
+        const near5Ty = Math.max(minInward, (rm ? 0 : lerp(-1.6, 0.4, u5) + py * 0.85));
+        setLayerTransform(layers.s5Near, near5Tx, near5Ty, near5Scale, 1, 0);
+      }
     }
 
     const b5In = smoothstep(norm(p, 0.860, 0.878));
