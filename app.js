@@ -35,8 +35,8 @@
     s3Mid: document.getElementById('s3-mid'),
     s3Near: document.getElementById('s3-near'),
     s4Scene: document.getElementById('s4-scene'),
-    s4Near: document.getElementById('s4-near'),
     s5Scene: document.getElementById('s5-scene'),
+    s5Mid: document.getElementById('s5-mid'),
     s5Near: document.getElementById('s5-near'),
     wipe23: document.getElementById('wipe-2-3'),
     wipe34: document.getElementById('wipe-3-4'),
@@ -191,8 +191,8 @@
       }
     }
 
-    // Beat 1 subtitle (calm upper-left sky between p = 0.045 and 0.13)
-    const b1In = smoothstep(norm(p, 0.042, 0.062));
+    // Beat 1 subtitle (calm upper-left sky between p = 0.040 and 0.13)
+    const b1In = smoothstep(norm(p, 0.040, 0.058));
     const b1Out = 1 - smoothstep(norm(p, 0.115, 0.138));
     setBeatState(beats.b1, b1In * b1Out, rm ? 0 : lerp(14, 0, b1In));
 
@@ -216,7 +216,7 @@
       setLayerTransform(layers.s2Near, Math.min(0, near2Tx), 0, 1.02, 1, 0);
     }
 
-    const b2In = smoothstep(norm(p, 0.195, 0.22));
+    const b2In = smoothstep(norm(p, 0.198, 0.218));
     const b2Out = 1 - smoothstep(norm(p, 0.335, 0.358));
     setBeatState(beats.b2, b2In * b2Out, rm ? 0 : lerp(16, 0, b2In));
 
@@ -260,7 +260,7 @@
       setLayerTransform(layers.s3Near, Math.max(4, near3Tx), Math.max(6, near3Ty), 1.0, 1, 0);
     }
 
-    const b3In = smoothstep(norm(p, 0.422, 0.445));
+    const b3In = smoothstep(norm(p, 0.420, 0.438));
     const b3Out = 1 - smoothstep(norm(p, 0.555, 0.578));
     setBeatState(beats.b3, b3In * b3Out, rm ? 0 : lerp(16, 0, b3In));
 
@@ -292,14 +292,9 @@
       const tx4 = rm ? 0 : lerp(1.0, -1.8, u4) + px * -0.9;
       const ty4 = rm ? 0 : lerp(1.2, -1.2, u4) + py * -0.6;
       setLayerTransform(layers.s4Scene, tx4, ty4, sc4, 1, 0);
-
-      // Near-lens bottom-right wrapping lettuce & tongs drifting fast at outer flank
-      const near4Tx = rm ? 14 : lerp(18, 8, u4) + px * 2.0;
-      const near4Ty = rm ? 14 : lerp(19, 10, u4) + py * 1.5;
-      setLayerTransform(layers.s4Near, Math.max(6, near4Tx), Math.max(8, near4Ty), 1.04, 1, 0);
     }
 
-    const b4In = smoothstep(norm(p, 0.642, 0.665));
+    const b4In = smoothstep(norm(p, 0.640, 0.658));
     const b4Out = 1 - smoothstep(norm(p, 0.775, 0.798));
     setBeatState(beats.b4, b4In * b4Out, rm ? 0 : lerp(16, 0, b4In));
 
@@ -334,18 +329,27 @@
     // ------------------------------------------------------------------
     if (s5Active) {
       const u5 = norm(p, T.t45End, 1.0);
-      const sc5 = rm ? 1.03 : lerp(1.07, 1.01, u5);
-      const tx5 = rm ? 0 : px * -0.8;
-      const ty5 = rm ? 0 : lerp(-1.2, 0.6, u5) + py * -0.5;
+      const sc5 = rm ? 1.03 : lerp(1.06, 1.025, u5);
+      const tx5 = rm ? 0 : px * -0.6;
+      const ty5 = rm ? 0 : lerp(-0.8, 0.4, u5) + py * -0.4;
       setLayerTransform(layers.s5Scene, tx5, ty5, sc5, 1, 0);
 
-      // Near-lens real tour buses flanking left & right parking bays (subtle 2.5D separation over storefront)
-      const near5Scale = rm ? 1.02 : lerp(1.08, 1.01, u5);
-      const near5Ty = rm ? 1.5 : lerp(4.0, 0.5, u5) + py * 0.8;
-      setLayerTransform(layers.s5Near, px * 1.3, Math.max(0, near5Ty), near5Scale, 1, 0);
+      // Midground left white SCANIA tour bus (strict superset envelope over base plate, zero ghosting)
+      const deltaS = rm ? 0.038 : lerp(0.085, 0.038, u5);
+      const mid5Scale = sc5 + deltaS;
+      const mid5Tx = tx5 + deltaS * 46 + px * 0.35;
+      const mid5Ty = ty5 - deltaS * 30 + py * -0.2;
+      setLayerTransform(layers.s5Mid, mid5Tx, mid5Ty, mid5Scale, 1, 0);
+
+      // Near-lens right blue AMG tour bus (separated over pure Yilan blue sky, asymmetric edge-clamped)
+      const near5Scale = rm ? 1.03 : lerp(1.12, 1.035, u5);
+      const minInward = -(near5Scale - 1) * 48;
+      const near5Tx = Math.max(minInward, (rm ? 0 : lerp(-2.2, 0, u5) + px * 1.35));
+      const near5Ty = Math.max(minInward, (rm ? 0 : lerp(-1.6, 0.4, u5) + py * 0.85));
+      setLayerTransform(layers.s5Near, near5Tx, near5Ty, near5Scale, 1, 0);
     }
 
-    const b5In = smoothstep(norm(p, 0.86, 0.885));
+    const b5In = smoothstep(norm(p, 0.860, 0.878));
     setBeatState(beats.b5, b5In, rm ? 0 : lerp(14, 0, b5In));
   }
 
