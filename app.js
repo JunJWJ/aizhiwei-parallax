@@ -178,9 +178,9 @@
       const midTy = rm ? 0 : lerp(0, 1.8, u1) + lerp(0, 10, t12E) + py * 0.7;
       setLayerTransform(layers.s1Mid, s1Tx * 1.15 + px * 0.55, midTy, midScale, 1, 0);
 
-      // Near-lens sunlit Yilan rice stalks (2.5x parallax speed, pushes wide offscreen & softly defocuses)
+      // Near-lens sunlit Yilan rice stalks (tucked low at outer corners so tour bus & storefront read wide open)
       const nearScale = rm ? 1.0 : lerp(1.0, 1.24, u1) + lerp(0, 0.72, t12E);
-      const nearTy = rm ? 0 : lerp(2.5, 9.5, u1) + lerp(0, 26, t12E) + py * 1.5;
+      const nearTy = rm ? 12 : lerp(12.5, 18.5, u1) + lerp(0, 26, t12E) + py * 1.5;
       const nearBlur = rm ? 0 : lerp(0, 5.5, t12E);
       setLayerTransform(layers.s1Near, px * 1.9, nearTy, nearScale, 1 - t12E * 0.4, nearBlur);
 
@@ -206,10 +206,10 @@
       const ty2 = rm ? 0 : lerp(0.8, -0.8, u2) + py * -0.6;
       setLayerTransform(layers.s2Scene, tx2, ty2, sc2, 1, 0);
 
-      // Grounded bottom-right oak smokeless grill corner (bleeds off bottom-right; inward clamped)
-      const mid2Tx = rm ? 2 : lerp(6.5, 0.5, u2) + px * 1.1;
-      const mid2Ty = rm ? 2 : lerp(5.5, 1.0, u2) + py * 0.9;
-      setLayerTransform(layers.s2Mid, Math.max(0, mid2Tx), Math.max(0, mid2Ty), rm ? 1.0 : lerp(1.06, 1.0, u2), 1, 0);
+      // Grounded foreground real C4 wood table + round slotted stainless downdraft smokeless grill & hot pot ring
+      const mid2Tx = rm ? 0 : lerp(1.5, -1.0, u2) + px * 1.0;
+      const mid2Ty = rm ? 18 : lerp(23.0, 13.5, u2) + py * 0.9;
+      setLayerTransform(layers.s2Mid, mid2Tx, Math.max(10, mid2Ty), rm ? 1.03 : lerp(1.06, 1.03, u2), 1, 0);
 
       // Near-lens far-left dark walnut pier (2.5x opposing parallax, clamped inward <= 0)
       const near2Tx = rm ? -1.5 : lerp(0, -4.5, u2) + px * 1.9;
@@ -339,9 +339,10 @@
       const ty5 = rm ? 0 : lerp(-1.2, 0.6, u5) + py * -0.5;
       setLayerTransform(layers.s5Scene, tx5, ty5, sc5, 1, 0);
 
-      // Near-lens vertical window mullions framing far-left & far-right
-      const near5Scale = rm ? 1.02 : lerp(1.12, 1.02, u5);
-      setLayerTransform(layers.s5Near, px * 1.6, py * 0.8, near5Scale, 1, 0);
+      // Near-lens real tour buses flanking left & right parking bays (subtle 2.5D separation over storefront)
+      const near5Scale = rm ? 1.02 : lerp(1.08, 1.01, u5);
+      const near5Ty = rm ? 1.5 : lerp(4.0, 0.5, u5) + py * 0.8;
+      setLayerTransform(layers.s5Near, px * 1.3, Math.max(0, near5Ty), near5Scale, 1, 0);
     }
 
     const b5In = smoothstep(norm(p, 0.86, 0.885));

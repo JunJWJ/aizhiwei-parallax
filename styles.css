@@ -210,7 +210,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: min(23.5%, 24dvh);
+  padding-top: min(28.5%, 29dvh);
   pointer-events: none;
 }
 
@@ -316,32 +316,46 @@ body {
   );
 }
 
-/* Scene 2 copy pocket: uniform deep walnut partition wall across left 44% */
+/* Scene 2 copy pocket: upper-left calm dark-veiled zone above real foreground smokeless grill table */
 .beat--left {
-  top: clamp(5.8rem, 18dvh, 11rem);
+  top: clamp(4.8rem, 12.5dvh, 7.8rem);
   left: clamp(2.4rem, 7vw, 7rem);
-  width: min(29rem, 36vw);
+  width: min(29rem, 38vw);
 }
 
 .beat--left::before {
   content: '';
   position: absolute;
-  inset: -42% -32%;
+  inset: -48% -36%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
     closest-side,
-    rgba(20, 15, 11, 0.7) 0%,
-    rgba(20, 15, 11, 0.36) 58%,
-    rgba(20, 15, 11, 0) 100%
+    rgba(16, 13, 11, 0.88) 0%,
+    rgba(16, 13, 11, 0.62) 60%,
+    rgba(16, 13, 11, 0) 100%
   );
 }
 
-/* Scene 3 copy pocket: uniform deep charcoal-slate wall across upper-right 44% */
+/* Scene 3 copy pocket: upper-right over real glass meat cooler above 牛五花/沙朗牛 trays */
 .beat--right {
-  top: clamp(5.5rem, 16dvh, 10rem);
-  right: clamp(2.4rem, 7vw, 7rem);
-  width: min(29rem, 37vw);
+  top: clamp(4.8rem, 12.5dvh, 7.8rem);
+  right: clamp(2.4rem, 6.5vw, 6.5rem);
+  width: min(29rem, 38vw);
+}
+
+.beat--right::before {
+  content: '';
+  position: absolute;
+  inset: -48% -36%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(16, 13, 13, 0.9) 0%,
+    rgba(16, 13, 13, 0.64) 60%,
+    rgba(16, 13, 13, 0) 100%
+  );
 }
 
 /* Scene 4 copy pocket: uniform deep dark-timber wall across upper-left 48% */
@@ -365,12 +379,12 @@ body {
   );
 }
 
-/* Scene 5 Finale: centered inside upper calm twilight/ceiling zone (above lower 44% diners) */
+/* Scene 5 Finale: centered inside open royal-blue real Yilan sky above tour buses & storefront */
 .beat--finale {
-  top: clamp(4.2rem, 9.2dvh, 6.2rem);
+  top: clamp(4rem, 8.5dvh, 5.8rem);
   left: 50%;
   transform: translateX(-50%);
-  width: min(44rem, 78vw);
+  width: min(45rem, 80vw);
   text-align: center;
 }
 
@@ -382,10 +396,10 @@ body {
   pointer-events: none;
   background: radial-gradient(
     closest-side,
-    rgba(18, 15, 20, 0.88) 0%,
-    rgba(18, 15, 20, 0.68) 44%,
-    rgba(18, 15, 20, 0.28) 72%,
-    rgba(18, 15, 20, 0) 100%
+    rgba(10, 22, 42, 0.88) 0%,
+    rgba(10, 22, 42, 0.68) 48%,
+    rgba(10, 22, 42, 0.28) 74%,
+    rgba(10, 22, 42, 0) 100%
   );
 }
 
