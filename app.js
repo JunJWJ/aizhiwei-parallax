@@ -38,7 +38,6 @@
     s4Scene: document.getElementById('s4-scene'),
     s5Scene: document.getElementById('s5-scene'),
     s5Mid: document.getElementById('s5-mid'),
-    s5Near: document.getElementById('s5-near'),
     wipe23: document.getElementById('wipe-2-3'),
     wipe34: document.getElementById('wipe-3-4'),
     wipe45L: document.getElementById('wipe-4-5-left'),
@@ -116,8 +115,7 @@
     el.style.visibility = isVisible ? 'visible' : 'hidden';
     el.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
     el.classList.toggle('is-active', opacity > 0.45);
-    const baseTranslate = el.classList.contains('beat--finale') && window.innerWidth > 820 ? 'translateX(-50%) ' : '';
-    el.style.transform = `${baseTranslate}translate3d(0, ${tyPx.toFixed(2)}px, 0)`;
+    el.style.transform = `translate3d(0, ${tyPx.toFixed(2)}px, 0)`;
   }
 
   function render(p) {
@@ -337,36 +335,20 @@
     }
 
     // ------------------------------------------------------------------
-    // SCENE 5: Golden-Hour Group Hall & Latest Pricing Finale (p: 0.83 .. 1.00)
+    // SCENE 5: Storefront & Wide Free Parking Lot Finale (p: 0.83 .. 1.00)
     // ------------------------------------------------------------------
     if (s5Active) {
       const u5 = norm(p, T.t45End, 1.0);
-      const sc5 = rm ? 1.03 : lerp(1.06, 1.025, u5);
-      const tx5 = rm ? 0 : px * -0.6;
-      const ty5 = rm ? 0 : lerp(-0.8, 0.4, u5) + py * -0.4;
+      const sc5 = rm ? 1.02 : lerp(1.05, 1.01, u5);
+      const tx5 = rm ? 0 : px * -0.5;
+      const ty5 = rm ? 0 : lerp(-1.2, 0.2, u5) + py * -0.4;
       setLayerTransform(layers.s5Scene, tx5, ty5, sc5, 1, 0);
 
-      if (mob) {
-        // Native portrait IMG_6443.JPG already frames both tour buses & storefront cohesively;
-        // s5Mid & s5Near act as outer doorway side reveals parting gently off outer edges
-        const revealOut = rm ? 1.5 : lerp(0, 3.2, u5);
-        setLayerTransform(layers.s5Mid, -revealOut, 0, 1.02, 1, 0);
-        setLayerTransform(layers.s5Near, revealOut, 0, 1.02, 1, 0);
-      } else {
-        // Midground left white SCANIA tour bus (strict superset envelope over base plate, zero ghosting)
-        const deltaS = rm ? 0.038 : lerp(0.085, 0.038, u5);
-        const mid5Scale = sc5 + deltaS;
-        const mid5Tx = tx5 + deltaS * 46 + px * 0.35;
-        const mid5Ty = ty5 - deltaS * 30 + py * -0.2;
-        setLayerTransform(layers.s5Mid, mid5Tx, mid5Ty, mid5Scale, 1, 0);
-
-        // Near-lens right blue AMG tour bus (separated over pure Yilan blue sky, asymmetric edge-clamped)
-        const near5Scale = rm ? 1.03 : lerp(1.12, 1.035, u5);
-        const minInward = -(near5Scale - 1) * 48;
-        const near5Tx = Math.max(minInward, (rm ? 0 : lerp(-2.2, 0, u5) + px * 1.35));
-        const near5Ty = Math.max(minInward, (rm ? 0 : lerp(-1.6, 0.4, u5) + py * 0.85));
-        setLayerTransform(layers.s5Near, near5Tx, near5Ty, near5Scale, 1, 0);
-      }
+      // Grounded storefront + striped parking lot plane over clean sky (smooth depth drift, zero ghosting)
+      const mid5Scale = rm ? 1.02 : lerp(1.08, 1.02, u5);
+      const mid5Tx = rm ? 0 : px * 0.7;
+      const mid5Ty = rm ? 0 : lerp(2.0, 0, u5) + py * 0.5;
+      setLayerTransform(layers.s5Mid, mid5Tx, Math.max(0, mid5Ty), mid5Scale, 1, 0);
     }
 
     const b5In = smoothstep(norm(p, 0.860, 0.878));
