@@ -463,6 +463,7 @@
       '.beat h2',
       '.beat p',
       '.beat .action-btn',
+      '.beat .finale-social-link',
     ];
     for (const sel of selectors) {
       document.querySelectorAll(sel).forEach((el) => {
