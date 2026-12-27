@@ -326,7 +326,18 @@ body {
   font-size: clamp(0.98rem, min(1.22vw, 2.15dvh), 1.15rem);
   font-weight: 400;
   line-height: 1.75;
+  line-break: strict;
+  text-wrap: pretty;
   color: var(--cream-light);
+}
+
+.keep-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.beat-line {
+  display: block;
 }
 
 /* Scene 1 subtitle beat (after initial p = 0 monumental reveal, sits in calm upper-left daylight sky) */
@@ -420,7 +431,7 @@ body {
 .beat--finale {
   top: clamp(4.8rem, 11dvh, 7.2rem);
   left: clamp(2.4rem, 5.5vw, 5.5rem);
-  width: min(36rem, 48vw);
+  width: min(37.5rem, 50vw);
   text-align: left;
 }
 
@@ -447,7 +458,7 @@ body {
 }
 
 .beat-body--finale {
-  max-width: 34rem;
+  max-width: 37rem;
   margin: 0 0 clamp(0.85rem, 1.9dvh, 1.35rem) 0;
 }
 
